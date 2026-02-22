@@ -1,0 +1,127 @@
+<div class="shop-hero">
+  <div class="shop-hero-content container">
+    <span class="shop-eyebrow">🇯🇲 Authentic Collection</span>
+    <h1>Heritage <em>Shop</em></h1>
+    <p>Handpicked pieces celebrating the spirit of Jamaica</p>
+  </div>
+  <div class="deco-ring ring-1"></div>
+  <div class="deco-ring ring-2"></div>
+  <div class="deco-ring ring-3"></div>
+</div>
+
+<section class="shop-section" id="main-content">
+  <div class="container">
+
+    <!-- Filter Pills -->
+    <div class="filter-bar">
+      <div class="category-pills">
+        <button *ngFor="let cat of categories"
+          class="pill"
+          [class.active]="selectedCategory === cat.value"
+          (click)="selectCategory(cat.value)">
+          {{ cat.icon }} {{ cat.label }}
+        </button>
+      </div>
+      <div class="filter-meta">
+        <span class="results-count"><strong>{{ filteredProducts.length }}</strong> items</span>
+        <div class="view-toggle">
+          <button class="view-btn" [class.active]="viewMode === 'grid'" (click)="viewMode='grid'" aria-label="Grid view">&#9632;&#9632;</button>
+          <button class="view-btn" [class.active]="viewMode === 'list'" (click)="viewMode='list'" aria-label="List view">&#9776;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skeleton Loading -->
+    <div class="skeleton-grid" *ngIf="loading">
+      <div class="skeleton-card" *ngFor="let s of [1,2,3,4,5,6]">
+        <div class="sk-img"></div>
+        <div class="sk-body">
+          <div class="sk-line short"></div>
+          <div class="sk-line"></div>
+          <div class="sk-line medium"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid View -->
+    <div class="product-grid" *ngIf="!loading && viewMode === 'grid'">
+      <article class="product-card" *ngFor="let product of filteredProducts; let i = index"
+               [style.animation-delay]="(i * 0.06) + 's'">
+        <div class="card-image">
+          <div class="badge-wrap">
+            <span class="badge fire" *ngIf="product.badge === 'Bestseller'">&#128293; Bestseller</span>
+            <span class="badge new" *ngIf="product.badge === 'New'">&#10024; New</span>
+          </div>
+          <img [src]="product.image" [alt]="product.name" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
+          <div class="card-overlay">
+            <a [routerLink]="['/shop', product.id]" class="quick-view-btn">
+              Quick View &#8594;
+            </a>
+          </div>
+          <div class="stock-pill" *ngIf="product.stock > 0 && product.stock < 10">
+            Only {{ product.stock }} left!
+          </div>
+          <div class="out-of-stock-overlay" *ngIf="product.stock === 0">Sold Out</div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-chip">{{ product.category }}</span>
+            <span class="price">${{ product.price.toFixed(2) }}</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p class="desc">{{ product.description }}</p>
+          <div class="card-actions">
+            <button class="add-btn" (click)="addToCart(product)"
+                    [class.added]="addedProductId === product.id"
+                    [disabled]="product.stock === 0">
+              <span *ngIf="addedProductId !== product.id">&#43; Add to Cart</span>
+              <span *ngIf="addedProductId === product.id">&#10003; Added!</span>
+            </button>
+            <a [routerLink]="['/shop', product.id]" class="icon-btn" aria-label="View details">&#8594;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- List View -->
+    <div class="product-list-view" *ngIf="!loading && viewMode === 'list'">
+      <article class="list-card" *ngFor="let product of filteredProducts">
+        <div class="list-img">
+          <img [src]="product.image" [alt]="product.name" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
+        </div>
+        <div class="list-body">
+          <div class="list-top">
+            <span class="cat-chip">{{ product.category }}</span>
+            <span class="badge fire" *ngIf="product.badge === 'Bestseller'">&#128293; Bestseller</span>
+          </div>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="list-footer">
+            <span class="price">${{ product.price.toFixed(2) }}</span>
+            <div class="list-actions">
+              <button class="add-btn" (click)="addToCart(product)"
+                      [class.added]="addedProductId === product.id"
+                      [disabled]="product.stock === 0">
+                <span *ngIf="addedProductId !== product.id">Add to Cart</span>
+                <span *ngIf="addedProductId === product.id">&#10003; Added!</span>
+              </button>
+              <a [routerLink]="['/shop', product.id]" class="icon-btn">&#8594;</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && filteredProducts.length === 0">
+      <div class="empty-icon">&#128717;</div>
+      <h3>No products found</h3>
+      <p>Try a different category</p>
+      <button class="add-btn" (click)="selectCategory('all')">View All</button>
+    </div>
+
+  </div>
+</section>

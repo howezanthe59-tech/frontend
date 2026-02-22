@@ -1,0 +1,25 @@
+<div class="page-header"><div class="container"><h1>My Profile</h1><p>Manage your account</p></div></div>
+<section class="profile-section">
+  <div class="container">
+    <div class="profile-card" *ngIf="profile">
+      <div class="alert alert-success" *ngIf="saved">Profile updated successfully!</div>
+      <div class="profile-avatar">{{ profile.full_name.charAt(0).toUpperCase() }}</div>
+      <div *ngIf="!editMode">
+        <h2>{{ profile.full_name }}</h2>
+        <p>{{ profile.email }}</p>
+        <p class="member-since">Member since: {{ profile.created_at | date:'longDate' }}</p>
+        <button class="btn btn-primary" (click)="editMode = true">Edit Profile</button>
+      </div>
+      <div *ngIf="editMode">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" [(ngModel)]="fullName" class="edit-input"/>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:1rem;">
+          <button class="btn btn-primary" (click)="save()">Save Changes</button>
+          <button class="btn btn-secondary" (click)="editMode = false">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

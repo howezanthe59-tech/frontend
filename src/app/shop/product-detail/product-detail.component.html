@@ -1,0 +1,35 @@
+<section class="detail-section">
+  <div class="container">
+    <a routerLink="/shop" class="back-link">← Back to Shop</a>
+
+    <div class="loading-state" *ngIf="loading"><div class="spinner"></div></div>
+
+    <div class="product-detail-grid" *ngIf="product && !loading">
+      <div class="detail-image">
+        <span class="badge" *ngIf="product.badge">{{ product.badge }}</span>
+        <img [src]="product.image" [alt]="product.name" loading="lazy"/>
+      </div>
+      <div class="detail-info">
+        <span class="category-tag">{{ product.category | titlecase }}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="detail-price">${{ product.price.toFixed(2) }}</p>
+        <p class="detail-desc">{{ product.description }}</p>
+        <p class="stock in-stock" *ngIf="product.stock > 0">✓ In Stock ({{ product.stock }} available)</p>
+        <p class="stock out-stock" *ngIf="product.stock === 0">✗ Out of Stock</p>
+
+        <div class="quantity-row">
+          <label for="qty">Quantity:</label>
+          <div class="qty-control">
+            <button (click)="quantity > 1 ? quantity = quantity - 1 : null" aria-label="Decrease">−</button>
+            <input id="qty" type="number" [(ngModel)]="quantity" min="1" [max]="product.stock"/>
+            <button (click)="quantity < product.stock ? quantity = quantity + 1 : null" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary add-btn" (click)="addToCart()" [disabled]="product.stock === 0">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,1 +1,305 @@
-/* You can add global styles to this file, and also import other style files */
+/* ============================================
+   JAMAICAN HERITAGE - Global Styles
+   Jamaica Flag Colors: Black, Gold (#FFD700), Green (#009B3A)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #FFD700;
+  --green: #009B3A;
+  --black: #0a0a0a;
+  --dark: #111827;
+  --gray: #6B7280;
+  --light: #F9FAFB;
+  --white: #ffffff;
+  --shadow: 0 4px 20px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0a0a0a;
+  color: #e5e7eb;
+  line-height: 1.6;
+  padding-top: 70px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+}
+
+a {
+  text-decoration: none;
+  color: var(--gold);
+  transition: var(--transition);
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+a:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  color: #6B7280;
+  font-size: 1.1rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+}
+
+.btn-primary {
+background: #FFD700 !important;
+  color: #000000 !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+   background: #e6c200 !important;
+  color: #000000 !important;
+}
+
+.btn-primary:disabled {
+    background: #444 !important;
+  color: #888 !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary.added {
+  background: var(--green);
+  color: white;
+}
+
+.btn-secondary {
+background: transparent !important;
+  color: #FFD700 !important;
+  border: 2px solid #FFD700 !important;
+}
+
+.btn-secondary:hover {
+   background: #FFD700 !important;
+  color: #000000 !important;
+  transform: translateY(-2px);
+}
+
+.btn-green {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-green:hover {
+  background: #007a2e;
+  transform: translateY(-2px);
+}
+
+/* ===== Page Header Banner ===== */
+.page-header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+  padding: 5rem 0 3rem;
+  text-align: center;
+  position: relative;
+  border-bottom: 3px solid var(--gold);
+}
+
+.page-header .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: #ccc;
+  font-size: 1.1rem;
+}
+
+/* ===== Forms ===== */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #555;
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  border-color: #ef4444;
+}
+
+.form-group select option {
+  background: #1a1a1a;
+}
+
+.form-error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* ===== Alerts ===== */
+.alert {
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.alert-success {
+  background: rgba(0, 155, 58, 0.2);
+  border: 1px solid var(--green);
+  color: #6ee7a0;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+}
+
+/* ===== Skip Link (Accessibility) ===== */
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  background: var(--gold);
+  color: var(--black);
+  padding: 0.5rem 1rem;
+  z-index: 9999;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+  transition: top 0.3s;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ===== Spinner ===== */
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #333;
+  border-top-color: #FFD700;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .page-header h1 { font-size: 2rem; }
+  .section-header h2 { font-size: 1.8rem; }
+  body { padding-top: 60px; }
+}
+
+/* ===== Material Snackbar override ===== */
+.snack-success .mat-simple-snackbar {
+  color: #fff;
+}
+
+.mat-snack-bar-container.snack-success {
+  background: #009B3A;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

@@ -1,0 +1,105 @@
+<nav class="navbar" [class.scrolled]="isScrolled" role="navigation" aria-label="Main navigation">
+  <div class="container nav-container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="nav-brand" aria-label="TrooperGear Jamaica Home">
+      <img src="assets/images/logo-removebg-preview.png" alt="Jamaican Heritage Logo" class="logo" width="50" height="50" loading="lazy"/>
+      <div class="brand-text">
+        <span class="brand-name">TrooperGear</span>
+        <span class="brand-tagline">Jamaican Heritage</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="nav-menu" role="menubar">
+      <li role="none">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" role="menuitem">Home</a>
+      </li>
+      <li role="none">
+        <a routerLink="/shop" routerLinkActive="active" role="menuitem">Shop</a>
+      </li>
+      <li role="none">
+        <a routerLink="/about" routerLinkActive="active" role="menuitem">About</a>
+      </li>
+
+      <!-- Info Dropdown -->
+      <li class="dropdown" role="none" (mouseenter)="isInfoDropdown=true" (mouseleave)="isInfoDropdown=false">
+        <button class="dropdown-toggle"
+                [attr.aria-expanded]="isInfoDropdown"
+                aria-haspopup="true"
+                (click)="toggleInfoDropdown()"
+                role="menuitem">
+          Info <span class="arrow">&#9660;</span>
+        </button>
+        <ul class="dropdown-menu" [class.open]="isInfoDropdown" role="menu">
+          <li role="none">
+            <a routerLink="/contact" routerLinkActive="active" role="menuitem" (click)="closeDropdown()">Contact / Feedback</a>
+          </li>
+          <li role="none">
+            <a routerLink="/privacy-policy" routerLinkActive="active" role="menuitem" (click)="closeDropdown()">Privacy Policy</a>
+          </li>
+          <li role="none">
+            <a routerLink="/accessibility" routerLinkActive="active" role="menuitem" (click)="closeDropdown()">Accessibility</a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Auth Links -->
+      <li role="none" *ngIf="!currentUser">
+        <a routerLink="/auth/login" routerLinkActive="active" role="menuitem">Login</a>
+      </li>
+      <li role="none" *ngIf="!currentUser">
+        <a routerLink="/auth/register" routerLinkActive="active" role="menuitem">Register</a>
+      </li>
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <a routerLink="/dashboard/cart" class="cart-btn" aria-label="Shopping cart">
+        🛒
+        <span class="cart-badge" *ngIf="cartCount > 0" [attr.aria-label]="cartCount + ' items in cart'">{{ cartCount }}</span>
+      </a>
+
+      <!-- User dropdown (CSS hover, no Material) -->
+      <div *ngIf="currentUser" class="user-menu">
+        <button class="user-btn" (click)="toggleUserMenu()" [attr.aria-expanded]="isUserMenuOpen" aria-haspopup="true">
+          👤 {{ getFirstName() }}
+        </button>
+        <ul class="user-dropdown" [class.open]="isUserMenuOpen">
+          <li><a routerLink="/dashboard" (click)="closeUserMenu()">Dashboard</a></li>
+          <li><a routerLink="/dashboard/profile" (click)="closeUserMenu()">Profile</a></li>
+          <li><a routerLink="/dashboard/orders" (click)="closeUserMenu()">Orders</a></li>
+          <li><button (click)="logout()" class="logout-btn">Logout</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Hamburger -->
+    <button class="hamburger"
+            [class.open]="isMenuOpen"
+            (click)="toggleMenu()"
+            aria-label="Toggle navigation menu"
+            [attr.aria-expanded]="isMenuOpen">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="isMenuOpen" role="navigation" aria-label="Mobile navigation">
+    <ul>
+      <li><a routerLink="/" (click)="closeMenu()">Home</a></li>
+      <li><a routerLink="/shop" (click)="closeMenu()">Shop</a></li>
+      <li><a routerLink="/about" (click)="closeMenu()">About</a></li>
+      <li><a routerLink="/contact" (click)="closeMenu()">Contact</a></li>
+      <li><a routerLink="/privacy-policy" (click)="closeMenu()">Privacy Policy</a></li>
+      <li><a routerLink="/accessibility" (click)="closeMenu()">Accessibility</a></li>
+      <li *ngIf="!currentUser"><a routerLink="/auth/login" (click)="closeMenu()">Login</a></li>
+      <li *ngIf="!currentUser"><a routerLink="/auth/register" (click)="closeMenu()">Register</a></li>
+      <li *ngIf="currentUser"><a routerLink="/dashboard" (click)="closeMenu()">Dashboard</a></li>
+      <li *ngIf="currentUser">
+        <button (click)="logout(); closeMenu()" class="mobile-logout">Logout</button>
+      </li>
+    </ul>
+  </div>
+</nav>

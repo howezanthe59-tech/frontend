@@ -1,0 +1,170 @@
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ── Hero ── -->
+<section class="hero" role="banner">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content container">
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      Jamaican Heritage Since 2024
+    </div>
+    <h1 class="hero-title">
+      Wear Your<br>
+      <span class="gold-text">Culture</span><br>
+      With Pride
+    </h1>
+    <p class="hero-sub">
+      Premium heritage products crafted for the spirit of Jamaica —
+      bags, shirts, and bandanas that tell a story.
+    </p>
+    <div class="hero-cta">
+      <a routerLink="/shop" class="cta-primary">Shop Collection</a>
+      <a routerLink="/about" class="cta-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">200+</span>
+        <span class="stat-lbl">Products</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">14</span>
+        <span class="stat-lbl">Parishes</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-lbl">Authentic</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span class="scroll-line"></span>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ── Best Sellers ── -->
+<section class="bestsellers" id="main-content">
+  <div class="container">
+
+    <div class="section-label">
+      <span class="label-line"></span>
+      <span class="label-text">&#128293; Most Loved</span>
+      <span class="label-line"></span>
+    </div>
+
+    <div class="bs-header">
+      <h2>Best <em>Sellers</em></h2>
+      <a routerLink="/shop" class="see-all-link">
+        View All
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Loading skeletons -->
+    <div class="bs-grid" *ngIf="loading">
+      <div class="bs-skeleton" *ngFor="let s of [1,2,3]">
+        <div class="sk-thumb"></div>
+        <div class="sk-info">
+          <div class="sk-line s60"></div>
+          <div class="sk-line s100"></div>
+          <div class="sk-line s40"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product cards -->
+    <div class="bs-grid" *ngIf="!loading">
+      <article class="bs-card" *ngFor="let product of bestSellers; let i = index"
+               [style.animation-delay]="(i * 0.1) + 's'"
+               [class.featured]="i === 0">
+
+        <div class="bs-image">
+          <span class="bs-rank">0{{ i + 1 }}</span>
+          <span class="bs-badge" *ngIf="product.badge">&#128293;</span>
+          <img [src]="product.image" [alt]="product.name" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
+          <div class="bs-shine"></div>
+        </div>
+
+        <div class="bs-info">
+          <span class="bs-cat">{{ product.category }}</span>
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="bs-footer">
+            <span class="bs-price">${{ product.price.toFixed(2) }}</span>
+            <div class="bs-actions">
+              <button class="bs-add" (click)="addToCart(product)"
+                      [class.added]="addedProductId === product.id"
+                      [disabled]="product.stock === 0">
+                <span *ngIf="addedProductId !== product.id">&#43; Cart</span>
+                <span *ngIf="addedProductId === product.id">&#10003; Added</span>
+              </button>
+              <a [routerLink]="['/shop', product.id]" class="bs-view">View</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Heritage Strip ── -->
+<section class="heritage-strip">
+  <div class="strip-inner">
+    <span>🇯🇲 Made with Love</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>Island-Wide Delivery</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>Authentic Heritage</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>Eco Conscious</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>🇯🇲 Made with Love</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>Island-Wide Delivery</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>Authentic Heritage</span>
+    <span class="strip-dot">&#9679;</span>
+    <span>Eco Conscious</span>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-label">
+      <span class="label-line"></span>
+      <span class="label-text">Why TrooperGear</span>
+      <span class="label-line"></span>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="f-icon">🎨</div>
+        <h3>Authentic Designs</h3>
+        <p>Every product designed by Jamaican artists celebrating real culture.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">🚚</div>
+        <h3>Island-Wide Delivery</h3>
+        <p>Fast shipping to all 14 parishes across Jamaica.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">♻️</div>
+        <h3>Eco-Conscious</h3>
+        <p>Sustainable materials that respect our beautiful island.</p>
+      </div>
+      <div class="feature-card">
+        <div class="f-icon">🔒</div>
+        <h3>Secure Shopping</h3>
+        <p>Encrypted accounts and safe, secure checkout every time.</p>
+      </div>
+    </div>
+  </div>
+</section>

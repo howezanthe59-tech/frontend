@@ -1,0 +1,22 @@
+<div class="page-header"><div class="container"><h1>Order History</h1><p>Your past orders</p></div></div>
+<section class="orders-section">
+  <div class="container">
+    <div class="loading-state" *ngIf="loading"><div class="spinner"></div><p>Loading orders...</p></div>
+    <div class="empty-state" *ngIf="!loading && orders.length === 0">
+      <p>📦 No orders yet.</p>
+      <a routerLink="/shop" class="btn btn-primary">Start Shopping</a>
+    </div>
+    <div class="order-list" *ngIf="!loading && orders.length > 0">
+      <div class="order-card" *ngFor="let order of orders">
+        <div class="order-header">
+          <span class="order-id">Order #{{ order.id }}</span>
+          <span class="order-status">{{ order.status }}</span>
+        </div>
+        <div class="order-details">
+          <span>Total: <strong>${{ order.total_amount }}</strong></span>
+          <span>{{ order.created_at | date:'mediumDate' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

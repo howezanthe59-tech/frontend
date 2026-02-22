@@ -1,0 +1,33 @@
+<div class="page-header">
+  <div class="container">
+    <h1>My Dashboard</h1>
+    <p>Welcome back, {{ currentUser?.full_name }}!</p>
+  </div>
+</div>
+
+<section class="dashboard-section">
+  <div class="container">
+    <div class="dashboard-grid">
+      <a routerLink="/dashboard/cart" class="dash-card">
+        <span class="dash-icon">🛒</span>
+        <h3>My Cart</h3>
+        <p>{{ cartCount }} item(s)</p>
+      </a>
+      <a routerLink="/dashboard/orders" class="dash-card">
+        <span class="dash-icon">📦</span>
+        <h3>Order History</h3>
+        <p>View past orders</p>
+      </a>
+      <a routerLink="/dashboard/profile" class="dash-card">
+        <span class="dash-icon">👤</span>
+        <h3>Profile</h3>
+        <p>Manage account</p>
+      </a>
+      <a routerLink="/shop" class="dash-card">
+        <span class="dash-icon">🛍️</span>
+        <h3>Shop</h3>
+        <p>Browse products</p>
+      </a>
+    </div>
+  </div>
+</section>

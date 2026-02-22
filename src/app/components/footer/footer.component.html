@@ -1,0 +1,52 @@
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo-link" aria-label="TrooperGear Jamaica Home">
+          <img src="assets/images/logo-removebg-preview.png" alt="TrooperGear Jamaica Logo" class="footer-logo" loading="lazy" width="60" height="60"/>
+          <span class="footer-name">TrooperGear</span>
+        </a>
+        <p>Jamaica's premier online store for authentic heritage products. Celebrating culture, tradition, and island pride since 2024.</p>
+        <div class="footer-flag" aria-label="Jamaican flag colors">🇯🇲</div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a routerLink="/shop">All Products</a></li>
+          <li><a [routerLink]="['/shop']" [queryParams]="{category: 'bags'}">Bags</a></li>
+          <li><a [routerLink]="['/shop']" [queryParams]="{category: 'shirts'}">Shirts</a></li>
+          <li><a [routerLink]="['/shop']" [queryParams]="{category: 'bandana'}">Bandanas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/contact">Contact</a></li>
+          <li><a routerLink="/privacy-policy">Privacy Policy</a></li>
+          <li><a routerLink="/accessibility">Accessibility</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address>
+          <p>📍 123 Main Street, Kingston, Jamaica</p>
+          <p>📞 876-555-GEAR (4327)</p>
+          <p>✉️ <a href="mailto:troopergear876@gmail.com">troopergear876@gmail.com</a></p>
+          <p>🕐 Mon–Sat: 9am – 6pm</p>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 TrooperGear Jamaica. All rights reserved.</p>
+      <div class="footer-links">
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <a routerLink="/accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>

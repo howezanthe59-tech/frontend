@@ -1,0 +1,20 @@
+.dashboard-section { padding: 4rem 0 6rem; background: #0a0a0a; }
+
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+
+.dash-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: block;
+}
+
+.dash-card:hover { border-color: #FFD700; transform: translateY(-4px); }
+
+.dash-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+.dash-card h3 { color: #FFD700; margin-bottom: 0.5rem; }
+.dash-card p { color: #888; font-size: 0.9rem; }
