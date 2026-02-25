@@ -1,7 +1,7 @@
 /* ================================================
    SHOP PAGE — Modern Jamaican Heritage
    ================================================ */
-
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
 /* ── Hero ── */
 .shop-hero {
   position: relative;
@@ -122,11 +122,13 @@
 }
 
 .results-count {
-  color: #555;
+  color: #e9e2e2;
   font-size: 0.9rem;
 }
 
-.results-count strong { color: #FFD700; }
+.results-count strong { color: #efeee4;
+font-size: larger;
+}
 
 .view-toggle {
   display: flex;
@@ -233,6 +235,7 @@
 .card-image {
   position: relative;
   height: 260px;
+  aspect-ratio: 4/3;
   overflow: hidden;
   background: #141414;
   flex-shrink: 0;
@@ -479,6 +482,7 @@
   width: 200px;
   flex-shrink: 0;
   position: relative;
+  aspect-ratio: 4/3;
 }
 
 .list-img img {

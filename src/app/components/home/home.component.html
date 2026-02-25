@@ -15,7 +15,7 @@
       With Pride
     </h1>
     <p class="hero-sub">
-      Premium heritage products crafted for the spirit of Jamaica —
+      Premium heritage products crafted for the spirit of Jamaica;
       bags, shirts, and bandanas that tell a story.
     </p>
     <div class="hero-cta">
@@ -85,9 +85,10 @@
 
         <div class="bs-image">
           <span class="bs-rank">0{{ i + 1 }}</span>
-          <span class="bs-badge" *ngIf="product.badge">&#128293;</span>
-          <img [src]="product.image" [alt]="product.name" loading="lazy"
-               onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
+          <!-- <span class="bs-badge" *ngIf="product.badge">&#128293;</span> -->
+         <img [src]="product.image" [alt]="product.name" loading="lazy"
+     width="800" height="600"
+     onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
           <div class="bs-shine"></div>
         </div>
 

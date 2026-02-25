@@ -15,25 +15,57 @@
           ✓ Thank you! Your message has been sent.
         </div>
 
-        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" *ngIf="!submitted" novalidate>
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          *ngIf="!submitted"
+          novalidate
+        >
           <div class="form-row">
             <div class="form-group">
               <label for="firstName">First Name *</label>
-              <input type="text" id="firstName" formControlName="firstName" placeholder="John"/>
-              <span class="form-error" *ngIf="contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched">
+              <input
+                type="text"
+                id="firstName"
+                formControlName="firstName"
+                placeholder="John"
+              />
+              <span
+                class="form-error"
+                *ngIf="
+                  contactForm.get('firstName')?.invalid &&
+                  contactForm.get('firstName')?.touched
+                "
+              >
                 First name is required.
               </span>
             </div>
             <div class="form-group">
               <label for="lastName">Last Name *</label>
-              <input type="text" id="lastName" formControlName="lastName" placeholder="Brown"/>
+              <input
+                type="text"
+                id="lastName"
+                formControlName="lastName"
+                placeholder="Brown"
+              />
             </div>
           </div>
 
           <div class="form-group">
             <label for="email">Email Address *</label>
-            <input type="email" id="email" formControlName="email" placeholder="your@email.com"/>
-            <span class="form-error" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="your@email.com"
+            />
+            <span
+              class="form-error"
+              *ngIf="
+                contactForm.get('email')?.invalid &&
+                contactForm.get('email')?.touched
+              "
+            >
               Valid email required.
             </span>
           </div>
@@ -52,14 +84,25 @@
 
           <div class="form-group">
             <label for="message">Message *</label>
-            <textarea id="message" formControlName="message" rows="6" placeholder="How can we help you?"></textarea>
-            <span class="form-error" *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">
+            <textarea
+              id="message"
+              formControlName="message"
+              rows="6"
+              placeholder="How can we help you?"
+            ></textarea>
+            <span
+              class="form-error"
+              *ngIf="
+                contactForm.get('message')?.invalid &&
+                contactForm.get('message')?.touched
+              "
+            >
               Message is required.
             </span>
           </div>
 
           <button type="submit" class="btn btn-primary" [disabled]="loading">
-            {{ loading ? 'Sending...' : 'Send Message' }}
+            {{ loading ? "Sending..." : "Send Message" }}
           </button>
         </form>
       </div>
@@ -67,7 +110,7 @@
       <div class="contact-info-col">
         <div class="info-card">
           <h3>📍 Store Location</h3>
-          <p>123 Main Street<br>Kingston, Jamaica</p>
+          <p>123 Main Street<br />Kingston, Jamaica</p>
         </div>
         <div class="info-card">
           <h3>📞 Phone</h3>
@@ -75,11 +118,18 @@
         </div>
         <div class="info-card">
           <h3>✉️ Email</h3>
-          <p><a href="mailto:troopergear876@gmail.com">troopergear876@gmail.com</a></p>
+          <p>
+            <a href="mailto:troopergear876@gmail.com"
+              >troopergear876@gmail.com</a
+            >
+          </p>
         </div>
         <div class="info-card">
           <h3>🕐 Hours</h3>
-          <p>Monday – Friday: 9am – 6pm<br>Saturday: 10am – 4pm<br>Sunday: Closed</p>
+          <p>
+            Monday – Friday: 9am – 6pm<br />Saturday: 10am – 4pm<br />Sunday:
+            Closed
+          </p>
         </div>
       </div>
     </div>

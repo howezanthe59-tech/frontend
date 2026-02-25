@@ -33,7 +33,7 @@ export class HomeComponent implements OnInit {
             price: 89.99,
             description:
               'A vibrant backpack featuring the Jamaican flag colors with a crowned lion emblem and the words “JAMAICA ONE LOVE,',
-            image: 'assets/images/bag pack.jpeg',
+            image: 'assets/images/bagpack.jpeg',
             category: 'bags',
             stock: 30,
             badge: 'Bestseller',
@@ -43,7 +43,7 @@ export class HomeComponent implements OnInit {
             name: 'Jamaica Long-sleeve Shirt',
             price: 40.99,
             description: 'Lightweight cotton shirt with Jamaican colours.',
-            image: 'assets/images/Image_fx.png 9.jpeg',
+            image: 'assets/images/longshirt.webp',
             category: 'shirts',
             stock: 50,
             badge: 'Bestseller',
@@ -54,7 +54,7 @@ export class HomeComponent implements OnInit {
             price: 64.99,
             description:
               'Carry the spirit of the island with this piece, celebrating the deep roots.',
-            image: 'assets/images/bandana2.jpeg',
+            image: 'assets/images/bandana2.webp',
             category: 'bandana',
             stock: 60,
             badge: 'Bestseller',

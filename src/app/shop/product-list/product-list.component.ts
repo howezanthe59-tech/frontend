@@ -31,7 +31,7 @@ export class ProductListComponent implements OnInit {
       description:
         "A vibrant backpack featuring the Jamaican flag colors with a crowned lion emblem and the words “JAMAICA ONE LOVE,",
       image:
-        'assets/images/bagpack.jpeg',
+        'assets/images/bagpack.webp',
       category: 'bags',
       stock: 30,
       badge: 'Bestseller',
@@ -43,7 +43,7 @@ export class ProductListComponent implements OnInit {
       description:
         'Handwoven bag in red, gold, and green. Perfect for daily use.',
       image:
-        'assets/images/rastabag.jpeg',
+        'assets/images/rastabag.webp',
       category: 'bags',
       stock: 25,
       badge: undefined,
@@ -54,7 +54,7 @@ export class ProductListComponent implements OnInit {
       price: 34.99,
       description: 'Eco-friendly bag with authentic Jamaican artwork.',
       image:
-        'assets/images/onestrap.jpeg',
+        'assets/images/onestrap.webp',
       category: 'bags',
       stock: 40,
       badge: 'New',
@@ -66,7 +66,7 @@ export class ProductListComponent implements OnInit {
       description:
         'Lightweight cotton shirt with Jamaican colours.',
       image:
-        'assets\images\longshirt.jpeg',
+        'assets/images/longshirt.webp',
       category: 'shirts',
       stock: 50,
       badge: 'Bestseller',
@@ -77,7 +77,7 @@ export class ProductListComponent implements OnInit {
       price: 59.99,
       description: 'Premium reggae inspired graphic tee, 100% organic cotton.',
       image:
-        'assets/images/Bobshirt.jpeg',
+        'assets/images/Bobshirt.webp',
       category: 'shirts',
       stock: 35,
       badge: undefined,
@@ -88,7 +88,7 @@ export class ProductListComponent implements OnInit {
       price: 24.99,
       description: 'Casual shirt celebrating Jamaican culture and pride. Soft jersey knit fabric and a relaxed fit',
       image:
-        'assets/images/Maarina.jpeg',
+        'assets/images/Maarina.webp',
       category: 'shirts',
       stock: 45,
       badge: 'New',
@@ -99,7 +99,7 @@ export class ProductListComponent implements OnInit {
       price: 64.99,
       description:'Carry the spirit of the island with this piece, celebrating the deep roots.',
       image:
-        'assets/images/bandana2.jpeg',
+        'assets/images/bandana2.webp',
       category: 'bandana',
       stock: 60,
       badge: 'Bestseller',
@@ -110,7 +110,7 @@ export class ProductListComponent implements OnInit {
       price: 20.99,
       description: 'A vibrant, festive dress featuring the bold green, gold, and black of the Jamaican flag, designed for dance and Independence Day events.',
       image:
-        'assets/images/bandana.jpeg',
+        'assets/images/bandana.webp',
       category: 'bandana',
       stock: 55,
       badge: undefined,
@@ -121,7 +121,7 @@ export class ProductListComponent implements OnInit {
       price: 11.99,
       description: 'A classic, lightweight button-down in Jamaica’s iconic red madras plaid perfect for Heritage celebrations and cultural pride',
       image:
-        'assets/images/bandana3.jpeg',
+        'assets/images/bandana3.webp',
       category: 'bandana',
       stock: 70,
       badge: undefined,

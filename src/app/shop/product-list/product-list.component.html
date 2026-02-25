@@ -52,8 +52,9 @@
             <span class="badge fire" *ngIf="product.badge === 'Bestseller'">&#128293; Bestseller</span>
             <span class="badge new" *ngIf="product.badge === 'New'">&#10024; New</span>
           </div>
-          <img [src]="product.image" [alt]="product.name" loading="lazy"
-               onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
+         <img [src]="product.image" [alt]="product.name" loading="lazy"
+     width="800" height="600"
+     onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
           <div class="card-overlay">
             <a [routerLink]="['/shop', product.id]" class="quick-view-btn">
               Quick View &#8594;
@@ -90,7 +91,8 @@
       <article class="list-card" *ngFor="let product of filteredProducts">
         <div class="list-img">
           <img [src]="product.image" [alt]="product.name" loading="lazy"
-               onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
+     width="800" height="600"
+     onerror="this.src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80'"/>
         </div>
         <div class="list-body">
           <div class="list-top">
